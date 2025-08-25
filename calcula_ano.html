@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Anos Bissextos (JS)</title>
+
+</head>
+<body>
+
+    <h2 style=>Calculadora de Anos Bissextos</h2>
+    <p style=>Calcule anos bissextos entre 2000 e 4000.</p>
+
+    <form id="formulario_anos">
+        <label for="ano_inicial">Ano Inicial:</label><br>
+        <input type="number" id="ano_inicial" min="2000" max="4000" required><br><br>
+
+        <label for="ano_final">Ano Final:</label><br>
+        <input type="number" id="ano_final" min="2000" max="4000" required><br><br>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    <div id="resultado-container"></div>
+
+    <script>
+
+        function bissexto(ano) {
+            return (ano % 4 === 0 && ano % 100 !== 0) || (ano % 400 === 0);
+        }
+
+
+        function calculaAno(anoInicio, anoFim) {
+            let count = 0;
+
+
+            for (let ano = anoInicio; ano <= anoFim; ano++) {
+                if (bissexto(ano)) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+
+        const form = document.getElementById('formulario_anos');
+        const resultadoContainer = document.getElementById('resultado-container');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+
+            const anoInicial = parseInt(document.getElementById('ano_inicial').value);
+            const anoFinal = parseInt(document.getElementById('ano_final').value);
+            
+
+            if (anoInicial < 2000 || anoInicial > 4000 || anoFinal < 2000 || anoFinal > 4000) {
+                resultadoContainer.innerHTML = `<div class='erro'>Soment entre 2000 e 4000.</div>`;
+                return;
+            }
+
+            if (anoInicial > anoFinal) {
+                resultadoContainer.innerHTML = `<div class='erro'>O ano inicial não pode ser maior que o ano final.</div>`;
+                return;
+            }
+
+
+            const bissextos = calculaAno(anoInicial, anoFinal);
+
+
+            resultadoContainer.innerHTML = `
+                <div class='resultado'>
+                    Entre ${anoInicial} e ${anoFinal} existem ${bissextos} anos bissextos.
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
